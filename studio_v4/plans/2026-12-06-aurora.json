@@ -8,35 +8,113 @@
   "scenes": [
     {
       "query": "aurora borealis timelapse",
-      "text": "Những dải sáng nhảy múa trên bầu trời không chỉ đẹp. Chúng tiết lộ một cuộc tương tác giữa Mặt Trời và Trái Đất."
+      "text": "Những dải sáng nhảy múa trên bầu trời không chỉ đẹp. Chúng tiết lộ một cuộc tương tác giữa Mặt Trời và Trái Đất.",
+      "files": [
+        "File:Aurora borealis timelapse.webm",
+        "File:Alaskan Aurora Time Lapse (SVS15077).webm"
+      ],
+      "alternatives": [
+        "aurora",
+        "northern lights",
+        "polar aurora"
+      ]
     },
     {
       "query": "Sun solar flare",
-      "text": "Mặt Trời liên tục phóng ra một dòng hạt mang điện, được gọi là gió Mặt Trời."
+      "text": "Mặt Trời liên tục phóng ra một dòng hạt mang điện, được gọi là gió Mặt Trời.",
+      "files": [
+        "File:Solar Wind Animations (SVS14892 P Parker Probe SMF QT 4K).webm",
+        "File:SDO Video Toolkit (SVS14126 - 171-304-June 21 PE).webm"
+      ],
+      "alternatives": [
+        "solar wind",
+        "solar flare",
+        "Sun plasma"
+      ]
     },
     {
       "query": "Earth magnetosphere",
-      "text": "Khi dòng hạt gặp từ trường Trái Đất, phần lớn bị chuyển hướng. Nhưng câu chuyện chưa kết thúc."
+      "text": "Khi dòng hạt gặp từ trường Trái Đất, phần lớn bị chuyển hướng. Nhưng câu chuyện chưa kết thúc.",
+      "files": [
+        "File:Solar Wind Animations (SVS14892 H VC Animation fast loop 4K ProRes).webm",
+        "File:Solar Wind Animations (SVS14892 H VC Animation slow loop v01 4K ProRes).webm",
+        "File:Solar Wind Animations (SVS14892 Atmospheric Escape 4K ProRes).webm",
+        "File:Leaky Radiation Belts.webm"
+      ],
+      "alternatives": [
+        "magnetosphere",
+        "solar wind magnetic field",
+        "geomagnetic storm",
+        "Earth magnetic field"
+      ]
     },
     {
       "query": "aurora from space ISS",
-      "text": "Một phần năng lượng được truyền vào vùng từ quyển, khiến các hạt chuyển động về phía hai cực."
+      "text": "Một phần năng lượng được truyền vào vùng từ quyển, khiến các hạt chuyển động về phía hai cực.",
+      "files": [
+        "File:Aurora Australis as seen from ISS (SVS31281 - 1080p25).webm",
+        "File:Solar Wind Animations (SVS14892 Endurance SEQ3B 4K).webm"
+      ],
+      "alternatives": [
+        "aurora ISS",
+        "aurora from orbit",
+        "aurora australis"
+      ]
     },
     {
       "query": "green aurora timelapse",
-      "text": "Khi va chạm với khí quyển, chúng làm các nguyên tử và phân tử phát sáng. Ô xy thường tạo màu xanh lục."
+      "text": "Khi va chạm với khí quyển, chúng làm các nguyên tử và phân tử phát sáng. Ô xy thường tạo màu xanh lục.",
+      "files": [
+        "File:Northern Lights.webm",
+        "File:Time-lapse of Aurora Borealis in Norway.webm"
+      ],
+      "alternatives": [
+        "green aurora",
+        "aurora timelapse",
+        "northern lights"
+      ]
     },
     {
       "query": "red purple aurora",
-      "text": "Ở những điều kiện khác, ô xy có thể phát màu đỏ, còn ni tơ tạo sắc xanh lam hoặc hồng tím."
+      "text": "Ở những điều kiện khác, ô xy có thể phát màu đỏ, còn ni tơ tạo sắc xanh lam hoặc hồng tím.",
+      "files": [
+        "File:Aurora-Iceland Northern Lights timelapse 2026-02-06.hd.webm",
+        "File:Time lapse video of aurora australia.webm",
+        "File:Aurora borealis near Salzdahlum 2024-10-12 timelapse 2.webm"
+      ],
+      "alternatives": [
+        "red aurora",
+        "purple aurora",
+        "aurora australis",
+        "polar aurora"
+      ]
     },
     {
       "query": "aurora borealis landscape",
-      "text": "Mỗi dải cực quang là dấu vết của những quá trình vô hình đang diễn ra ngay trên đầu chúng ta."
+      "text": "Mỗi dải cực quang là dấu vết của những quá trình vô hình đang diễn ra ngay trên đầu chúng ta.",
+      "files": [
+        "File:Aurora Borealis Timelapse 4K UHD.webm",
+        "File:Time-lapse of Aurora Borealis in Norway.webm"
+      ],
+      "alternatives": [
+        "northern lights timelapse",
+        "aurora landscape",
+        "aurora"
+      ]
     },
     {
       "query": "aurora night sky stars",
-      "text": "Lần tới khi nhìn thấy cực quang, hãy nhớ rằng bạn đang chứng kiến thời tiết không gian. Khám phá thêm cùng DANHVERSE."
+      "text": "Lần tới khi nhìn thấy cực quang, hãy nhớ rằng bạn đang chứng kiến thời tiết không gian. Khám phá thêm cùng DANHVERSE.",
+      "files": [
+        "File:Timelapse of Milky way changing colors during Aurora.webm",
+        "File:Alaskan Aurora Time Lapse (SVS15077).webm"
+      ],
+      "alternatives": [
+        "aurora stars",
+        "night aurora",
+        "northern lights",
+        "aurora"
+      ]
     }
   ]
 }
