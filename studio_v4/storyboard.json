@@ -1,0 +1,41 @@
+{
+  "title": "Mỗi lần nhìn Mặt Trời, bạn đang nhìn về quá khứ",
+  "voice": "Minh Đức",
+  "research": [
+    "https://science.nasa.gov/sun/facts/"
+  ],
+  "scenes": [
+    {
+      "query": "Sun solar activity",
+      "text": "Bạn có biết ánh sáng đang chiếu xuống Trái Đất đã rời Mặt Trời từ hơn tám phút trước?"
+    },
+    {
+      "query": "Sun solar flare",
+      "text": "Mặt Trời cách chúng ta trung bình gần một trăm năm mươi triệu ki lô mét."
+    },
+    {
+      "query": "Earth from space rotation",
+      "text": "Ngay cả ánh sáng, thứ truyền nhanh nhất trong chân không, cũng cần thời gian để đi hết khoảng cách ấy."
+    },
+    {
+      "query": "Solar Dynamics Observatory Sun",
+      "text": "Vì thế, những gì kính thiên văn ghi nhận không phải hình ảnh tức thời của Mặt Trời."
+    },
+    {
+      "query": "Moon Earth orbit",
+      "text": "Điều tương tự xảy ra với Mặt Trăng, dù khoảng thời gian chờ chỉ hơn một giây."
+    },
+    {
+      "query": "Hubble deep field",
+      "text": "Khi nhìn những thiên hà ở xa hơn, ánh sáng có thể đã lên đường từ hàng tỷ năm trước."
+    },
+    {
+      "query": "Milky Way stars timelapse",
+      "text": "Quan sát bầu trời cũng giống như đọc một cuốn lịch sử bằng ánh sáng."
+    },
+    {
+      "query": "Earth sunrise space",
+      "text": "Vũ trụ mà bạn thấy là một bức tranh của nhiều thời điểm khác nhau. Cùng DANHVERSE khám phá thêm."
+    }
+  ]
+}
