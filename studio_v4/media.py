@@ -3,9 +3,9 @@ import html, json, re
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from pathlib import Path
-UA = "DANHVERSE-CloudStudio/4.0 (https://github.com/danhxaykenh1-boop/1-KH-CH)"
+UA = "DANHVERSE-CloudStudio/4.1 (https://github.com/danhxaykenh1-boop/1-KH-CH)"
 HOSTS = {"commons.wikimedia.org","upload.wikimedia.org","images-api.nasa.gov","images-assets.nasa.gov"}
-MAX = 80*1024*1024
+MAX = 120*1024*1024
 def checked(url):
     u=urlparse(url)
     if u.scheme!="https" or u.hostname not in HOSTS or u.username or u.password:
@@ -24,8 +24,13 @@ def api(url,params):
     return json.loads(get(url+"?"+urlencode(params)))
 def plain(s):
     return html.unescape(re.sub(r"<[^>]+>","",s or "")).strip()
-def commons(query):
-    obj=api("https://commons.wikimedia.org/w/api.php",{"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:video "+query,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|size|mime|extmetadata","iiextmetadatafilter":"LicenseShortName|LicenseUrl|Artist|Credit|Restrictions|Copyrighted"})
+def commons(query, titles=None):
+    params={"action":"query","format":"json","prop":"imageinfo","iiprop":"url|size|mime|extmetadata","iiextmetadatafilter":"LicenseShortName|LicenseUrl|Artist|Credit|Restrictions|Copyrighted"}
+    if titles:
+        params["titles"]="|".join(titles[:12])
+    else:
+        params.update({"generator":"search","gsrnamespace":6,"gsrsearch":"filetype:video "+query,"gsrlimit":30})
+    obj=api("https://commons.wikimedia.org/w/api.php",params)
     results=[]
     for page in obj.get("query",{}).get("pages",{}).values():
         for info in page.get("imageinfo",[])[:1]:
@@ -52,3 +57,22 @@ def fetch_clip(item,path):
     # NASA footage must be reviewed separately before it can be added to the renderer.
     if item["provider"]!="commons": raise ValueError("Unreviewed NASA clip")
     Path(path).write_bytes(get(item["url"],MAX))
+
+def candidates(scene):
+    """Exact titles first, then bounded, scene-specific fallback searches."""
+    seen=set()
+    terms=[scene["query"]]+scene.get("alternatives",[])
+    if scene.get("files"):
+        try:
+            for x in commons("",scene["files"]):
+                if x["id"] not in seen:
+                    seen.add(x["id"]); yield x
+        except Exception as e: print("Exact-title lookup failed:",type(e).__name__,flush=True)
+    for term in dict.fromkeys(terms[:5]):
+        try:
+            found=commons(term)
+            print("Search",term,"eligible candidates",len(found),flush=True)
+            for x in found:
+                if x["id"] not in seen:
+                    seen.add(x["id"]); yield x
+        except Exception as e: print("Search failed",term,type(e).__name__,flush=True)
