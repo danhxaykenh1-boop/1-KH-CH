@@ -1,0 +1,32 @@
+{
+  "title": "Vì sao AI có thể trả lời sai?",
+  "sources": [
+    "https://www.nist.gov/itl/ai-risk-management-framework"
+  ],
+  "scenes": [
+    {
+      "query": "computer screen code technology",
+      "narration": "Một câu trả lời nghe rất thuyết phục, nhưng có thể hoàn toàn sai. Đó là một giới hạn quan trọng của trí tuệ nhân tạo."
+    },
+    {
+      "query": "data center server racks",
+      "narration": "Mô hình ngôn ngữ học các mẫu từ dữ liệu và tạo văn bản phù hợp với ngữ cảnh, chứ không tự động kiểm chứng mọi sự kiện."
+    },
+    {
+      "query": "person typing laptop close up",
+      "narration": "Vì thế, nó có thể đưa ra tên nghiên cứu, con số hoặc đường dẫn không có thật, dù giọng điệu rất tự tin."
+    },
+    {
+      "query": "person researching books library",
+      "narration": "Khi gặp một thông tin quan trọng, hãy tìm nguồn gốc. Mở tài liệu thật, đối chiếu ngày tháng và bối cảnh."
+    },
+    {
+      "query": "scientist working laboratory",
+      "narration": "Đừng dùng một câu trả lời duy nhất làm bằng chứng, đặc biệt với quyết định liên quan tới sức khỏe, tài chính hoặc pháp luật."
+    },
+    {
+      "query": "modern technology city night",
+      "narration": "Trí tuệ nhân tạo là một công cụ mạnh. Nhưng khả năng đặt câu hỏi và kiểm chứng vẫn là lợi thế của chính bạn."
+    }
+  ]
+}
