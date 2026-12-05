@@ -1,0 +1,54 @@
+name: DANHVERSE V4 - no-key preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v4-preview.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [smoke, preview]
+        default: smoke
+        description: Test engines or render a public sample
+permissions:
+  contents: read
+concurrency:
+  group: danhverse-v4
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core libsndfile1
+      - name: Static checks
+        run: |
+          python -m compileall -q studio_v4
+          python -m json.tool studio_v4/storyboard.json >/dev/null
+      - name: Install local models SDKs
+        run: python -m pip install --disable-pip-version-check -r studio_v4/requirements.txt
+      - name: Run smoke test
+        if: github.event_name == 'push' || inputs.mode == 'smoke'
+        run: python studio_v4/render.py --smoke
+      - name: Render preview
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
+        run: |
+          python studio_v4/render.py
+          test "$(du -sb output/v4 | cut -f1)" -le 62914560
+      - name: Save preview
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
+        uses: actions/upload-artifact@v4
+        with:
+          name: danhverse-v4-preview
+          path: output/v4/
+          retention-days: 1
+          if-no-files-found: error
