@@ -7,35 +7,110 @@
   "scenes": [
     {
       "query": "Sun solar activity",
-      "text": "Bạn có biết ánh sáng đang chiếu xuống Trái Đất đã rời Mặt Trời từ hơn tám phút trước?"
+      "text": "Bạn có biết ánh sáng đang chiếu xuống Trái Đất đã rời Mặt Trời từ hơn tám phút trước?",
+      "files": [
+        "File:SDO Video Toolkit (SVS14126 - Helios First Shot mkV).webm",
+        "File:NASA - Jewel Box Sun kS57VH3QN1g.webm"
+      ],
+      "alternatives": [
+        "SDO Sun",
+        "solar prominence",
+        "Sun ultraviolet"
+      ]
     },
     {
       "query": "Sun solar flare",
-      "text": "Mặt Trời cách chúng ta trung bình gần một trăm năm mươi triệu ki lô mét."
+      "text": "Mặt Trời cách chúng ta trung bình gần một trăm năm mươi triệu ki lô mét.",
+      "files": [
+        "File:SDO Video Toolkit (SVS14126 - Umbrella-CU NEW).webm",
+        "File:SDO Video Toolkit (SVS14126 - 171-304-June 21 PE).webm"
+      ],
+      "alternatives": [
+        "solar flare",
+        "solar eruption",
+        "Sun plasma"
+      ]
     },
     {
       "query": "Earth from space rotation",
-      "text": "Ngay cả ánh sáng, thứ truyền nhanh nhất trong chân không, cũng cần thời gian để đi hết khoảng cách ấy."
+      "text": "Ngay cả ánh sáng, thứ truyền nhanh nhất trong chân không, cũng cần thời gian để đi hết khoảng cách ấy.",
+      "files": [
+        "File:NASA Earth from Orbit 2012.webm",
+        "File:Solar Wind Animations (SVS14892 009 PSP EarthSunHelioPause 4K ProRes).webm"
+      ],
+      "alternatives": [
+        "Earth from orbit",
+        "Earth ISS",
+        "Earth Sun animation"
+      ]
     },
     {
       "query": "Solar Dynamics Observatory Sun",
-      "text": "Vì thế, những gì kính thiên văn ghi nhận không phải hình ảnh tức thời của Mặt Trời."
+      "text": "Vì thế, những gì kính thiên văn ghi nhận không phải hình ảnh tức thời của Mặt Trời.",
+      "files": [
+        "File:SDO Video Toolkit (SVS14126 - July 19 Twister).webm",
+        "File:NASA SDO video of 2017-09-21 solar eclipse in visible and 171 Å light.webm",
+        "File:NASA - Jewel Box Sun kS57VH3QN1g.webm"
+      ],
+      "alternatives": [
+        "SDO",
+        "Sun observation",
+        "solar telescope",
+        "solar prominence"
+      ]
     },
     {
       "query": "Moon Earth orbit",
-      "text": "Điều tương tự xảy ra với Mặt Trăng, dù khoảng thời gian chờ chỉ hơn một giây."
+      "text": "Điều tương tự xảy ra với Mặt Trăng, dù khoảng thời gian chờ chỉ hơn một giây.",
+      "files": [
+        "File:Moon Essentials- Orbit (SVS5326 - moon orbit simple 1080p30).webm",
+        "File:The Moon's Orbit 2020.webm",
+        "File:Earth and Moon Size and Distance scale - with real-time light speed!.webm"
+      ],
+      "alternatives": [
+        "Moon orbit",
+        "Earth Moon",
+        "lunar orbit"
+      ]
     },
     {
       "query": "Hubble deep field",
-      "text": "Khi nhìn những thiên hà ở xa hơn, ánh sáng có thể đã lên đường từ hàng tỷ năm trước."
+      "text": "Khi nhìn những thiên hà ở xa hơn, ánh sáng có thể đã lên đường từ hàng tỷ năm trước.",
+      "files": [
+        "File:NASA-HubbleLegacyFieldZoomOut-20190502.webm"
+      ],
+      "alternatives": [
+        "Hubble galaxies",
+        "deep field",
+        "galaxy zoom",
+        "galaxies visualization"
+      ]
     },
     {
       "query": "Milky Way stars timelapse",
-      "text": "Quan sát bầu trời cũng giống như đọc một cuốn lịch sử bằng ánh sáng."
+      "text": "Quan sát bầu trời cũng giống như đọc một cuốn lịch sử bằng ánh sáng.",
+      "files": [
+        "File:Star trails.webm",
+        "File:Timelapse of Milky way changing colors during Aurora.webm"
+      ],
+      "alternatives": [
+        "Milky Way",
+        "star timelapse",
+        "night sky timelapse"
+      ]
     },
     {
       "query": "Earth sunrise space",
-      "text": "Vũ trụ mà bạn thấy là một bức tranh của nhiều thời điểm khác nhau. Cùng DANHVERSE khám phá thêm."
+      "text": "Vũ trụ mà bạn thấy là một bức tranh của nhiều thời điểm khác nhau. Cùng DANHVERSE khám phá thêm.",
+      "files": [
+        "File:Solar Wind Animations (SVS14892 009 PSP EarthSunHelioPause 4K ProRes).webm",
+        "File:NASA Earth from Orbit 2012.webm"
+      ],
+      "alternatives": [
+        "Earth sunrise",
+        "Earth ISS night",
+        "Earth from orbit"
+      ]
     }
   ]
 }
