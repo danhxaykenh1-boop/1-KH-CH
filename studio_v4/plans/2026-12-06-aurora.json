@@ -1,0 +1,42 @@
+{
+  "title": "Bí mật đằng sau ánh sáng cực quang",
+  "voice": "Minh Đức",
+  "research": [
+    "https://science.nasa.gov/sun/auroras/",
+    "https://science.nasa.gov/earth/earth-observatory/auroras-dancing-in-the-night/"
+  ],
+  "scenes": [
+    {
+      "query": "aurora borealis timelapse",
+      "text": "Những dải sáng nhảy múa trên bầu trời không chỉ đẹp. Chúng tiết lộ một cuộc tương tác giữa Mặt Trời và Trái Đất."
+    },
+    {
+      "query": "Sun solar flare",
+      "text": "Mặt Trời liên tục phóng ra một dòng hạt mang điện, được gọi là gió Mặt Trời."
+    },
+    {
+      "query": "Earth magnetosphere",
+      "text": "Khi dòng hạt gặp từ trường Trái Đất, phần lớn bị chuyển hướng. Nhưng câu chuyện chưa kết thúc."
+    },
+    {
+      "query": "aurora from space ISS",
+      "text": "Một phần năng lượng được truyền vào vùng từ quyển, khiến các hạt chuyển động về phía hai cực."
+    },
+    {
+      "query": "green aurora timelapse",
+      "text": "Khi va chạm với khí quyển, chúng làm các nguyên tử và phân tử phát sáng. Ô xy thường tạo màu xanh lục."
+    },
+    {
+      "query": "red purple aurora",
+      "text": "Ở những điều kiện khác, ô xy có thể phát màu đỏ, còn ni tơ tạo sắc xanh lam hoặc hồng tím."
+    },
+    {
+      "query": "aurora borealis landscape",
+      "text": "Mỗi dải cực quang là dấu vết của những quá trình vô hình đang diễn ra ngay trên đầu chúng ta."
+    },
+    {
+      "query": "aurora night sky stars",
+      "text": "Lần tới khi nhìn thấy cực quang, hãy nhớ rằng bạn đang chứng kiến thời tiết không gian. Khám phá thêm cùng DANHVERSE."
+    }
+  ]
+}
