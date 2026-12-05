@@ -4,7 +4,7 @@ No publication, no paid API, no voice cloning. A human must review any preview.
 import argparse, json, math, re, subprocess, tempfile, unicodedata
 from pathlib import Path
 from difflib import SequenceMatcher
-from media import commons, nasa, fetch_clip
+from media import commons, nasa, fetch_clip, candidates
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT.parent/"output"/"v4"
 def run(*args):
@@ -78,24 +78,38 @@ def preview():
         del tts
         total=sum(durations); speed=max(.90,min(1.15,total/52))
         if not 45<=total/speed<=59.5: raise RuntimeError(f"Speech duration {total:.1f}s; revise storyboard")
-        used=set(); credits=[]; discovery=[]
+        used=set(); credits=[]; discovery=[]; selected=[]
+        # Resolve ALL usable footage before encoding any scene.
         for i,s in enumerate(scenes):
             sec=math.ceil(durations[i]/speed*30)/30
-            found=catalogs(s["query"]); discovery.append({"scene":i+1,"NASA":found["NASA"],"errors":found["errors"]})
-            for item in found["commons"]:
+            raw=w/f"source{i}.media"
+            attempts=0
+            for item in candidates(s):
                 if item["id"] in used: continue
-                raw=w/f"source{i}.media"
+                attempts+=1
+                if attempts>16: break
                 try:
                     fetch_clip(item,raw)
                     p=probe(raw); v=next(v for v in p["streams"] if v["codec_type"]=="video")
-                    if min(v["width"],v["height"])<480 or seconds(raw)<sec: continue
-                    # Preserve the frame composition: fit foreground on a blurred moving background.
-                    vf="[0:v]split=2[b][f];[b]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=22:4[bg];[f]scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p[v]"
-                    run("ffmpeg","-v","error","-y","-i",raw,"-i",w/f"voice{i}.wav","-filter_complex_threads","2","-filter_complex",vf,"-map","[v]","-map","1:a:0","-af",f"atempo={speed:.5f},apad","-t",f"{sec:.6f}","-c:v","libx264","-threads","2","-preset","veryfast","-crf","22","-c:a","aac","-ar","48000","-ac","2",w/f"scene{i}.mp4")
-                    used.add(item["id"]); credits.append({**item,"scene":i+1,"changes":"Trim, scale, blurred background, mute original audio"}); break
+                    length=seconds(raw)
+                    if min(v["width"],v["height"])<480 or length<sec*.85: continue
+                    # Slow down a slightly short moving clip by at most 15%; no stills.
+                    factor=max(1,sec/length)
+                    available=max(0,length-sec/factor)
+                    offset=min(available,available*.20)
+                    used.add(item["id"]); selected.append((raw,sec,offset,factor))
+                    credits.append({**item,"scene":i+1,"changes":"Trim, scale, blurred background, mute original audio; minor retime if needed","start_seconds":round(offset,2),"speed_factor":round(1/factor,3)})
+                    print("Selected scene",i+1,item["title"],flush=True)
+                    break
                 except (OSError,ValueError,StopIteration,KeyError,RuntimeError,subprocess.CalledProcessError) as e:
-                    print("Candidate skipped:",item["id"],type(e).__name__)
-            else: raise RuntimeError("No eligible moving clip for scene "+str(i+1))
+                    print("Candidate skipped:",item["id"],type(e).__name__,flush=True)
+            else:
+                raise RuntimeError("No eligible moving clip for scene "+str(i+1))
+            if len(selected)!=i+1: raise RuntimeError("Candidate budget exhausted for scene "+str(i+1))
+        for i,(raw,sec,offset,factor) in enumerate(selected):
+            vf=f"[0:v]setpts={factor:.6f}*PTS,split=2[b][f];[b]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=22:4[bg];[f]scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p[v]"
+            run("ffmpeg","-v","error","-y","-ss",f"{offset:.3f}","-i",raw,"-i",w/f"voice{i}.wav","-filter_complex_threads","2","-filter_complex",vf,"-map","[v]","-map","1:a:0","-af",f"atempo={speed:.5f},apad","-t",f"{sec:.6f}","-c:v","libx264","-threads","2","-preset","veryfast","-crf","22","-c:a","aac","-ar","48000","-ac","2",w/f"scene{i}.mp4")
+            print("Encoded scene",i+1,flush=True)
         (w/"concat.txt").write_text("".join(f"file 'scene{i}.mp4'\n" for i in range(len(scenes))),encoding="utf8")
         run("ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",w/"concat.txt","-c","copy",w/"joined.mp4")
         run("ffmpeg","-v","error","-y","-i",w/"joined.mp4","-vn","-ar","16000","-ac","1",w/"speech.wav")
@@ -103,7 +117,7 @@ def preview():
         run("ffmpeg","-v","error","-y","-i",w/"joined.mp4","-vf",f"subtitles={w/'captions.srt'}:force_style='FontName=DejaVu Sans,FontSize=16,Outline=2,Alignment=2,MarginV=65'","-af","loudnorm=I=-16:TP=-1.5:LRA=7","-c:v","libx264","-threads","2","-preset","veryfast","-crf","22","-c:a","aac","-b:a","160k","-movflags","+faststart",OUT/"preview.mp4")
         d=check_format(OUT/"preview.mp4",45,60,1080,1920)
         (OUT/"captions.srt").write_bytes((w/"captions.srt").read_bytes())
-        (OUT/"credits.json").write_text(json.dumps({"status":"PREVIEW_ONLY","duration":d,"transcript_similarity":score,"credits":credits,"NASA_candidates_not_used":discovery,"research":plan["research"],"tts":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo","notes":"Review audio, captions, sources, attribution, visual relevance and third party rights. No automatic publication."},ensure_ascii=False,indent=2),encoding="utf8")
+        (OUT/"credits.json").write_text(json.dumps({"status":"PREVIEW_ONLY","duration":d,"transcript_similarity":score,"credits":credits,"NASA_candidates_not_used":discovery, "version":"4.1","research":plan["research"],"tts":"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo","notes":"Review audio, captions, sources, attribution, visual relevance and third party rights. No automatic publication."},ensure_ascii=False,indent=2),encoding="utf8")
 if __name__=="__main__":
     p=argparse.ArgumentParser(); p.add_argument("--smoke",action="store_true"); a=p.parse_args()
     smoke() if a.smoke else preview()
