@@ -1,0 +1,48 @@
+name: DANHVERSE - Reels 2026-12-06
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/reels-2026-12-06.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: danhverse-reels-2026-12-06
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        reel: [sun, aurora]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '2'
+      REEL: ${{ matrix.reel }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install rendering tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core libsndfile1
+      - name: Install models SDKs
+        run: python -m pip install --disable-pip-version-check -r studio_v4/requirements.txt
+      - name: Select storyboard and render
+        run: |
+          if [ "$REEL" = aurora ]; then
+            cp studio_v4/plans/2026-12-06-aurora.json studio_v4/storyboard.json
+          fi
+          python studio_v4/render.py
+          test "$(du -sb output/v4 | cut -f1)" -le 62914560
+          mv output/v4/preview.mp4 "output/v4/DANHVERSE-2026-12-06-$REEL.mp4"
+      - name: Save review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: DANHVERSE-2026-12-06-${{ matrix.reel }}
+          path: output/v4/
+          retention-days: 1
+          if-no-files-found: error
