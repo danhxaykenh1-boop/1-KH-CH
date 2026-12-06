@@ -1,0 +1,75 @@
+{
+  "title": "Gửi tin nhắn đến Voyager 1: phải chờ gần hai ngày?",
+  "target_time": "2026-12-07T12:00:00+07:00",
+  "voice": "Minh Đức",
+  "research": [
+    "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+    "https://science.nasa.gov/resource/voyager-one-light-day-downloads/"
+  ],
+  "scenes": [
+    {
+      "query": "Voyager spacecraft animation",
+      "text": "Nếu gửi một mệnh lệnh tới Voyager Một, bạn có thể phải chờ gần hai ngày mới nhận được phản hồi.",
+      "alternatives": [
+        "Voyager 1 animation",
+        "Voyager spacecraft"
+      ]
+    },
+    {
+      "query": "Voyager launch 1977",
+      "text": "Con tàu được phóng năm một nghìn chín trăm bảy mươi bảy, để khám phá các hành tinh xa xôi.",
+      "alternatives": [
+        "Voyager launch",
+        "Titan III Centaur"
+      ]
+    },
+    {
+      "query": "Voyager Jupiter flyby",
+      "text": "Sau khi bay qua các hành tinh khổng lồ, Voyager tiếp tục hành trình ra ngoài vùng ảnh hưởng của gió Mặt Trời.",
+      "alternatives": [
+        "Voyager Jupiter",
+        "Voyager Saturn"
+      ]
+    },
+    {
+      "query": "Voyager heliosphere animation",
+      "text": "Tháng mười một năm hai nghìn không trăm hai mươi sáu, nó vượt mốc cách Trái Đất một ngày ánh sáng.",
+      "alternatives": [
+        "heliosphere animation",
+        "interstellar space Voyager"
+      ]
+    },
+    {
+      "query": "Deep Space Network antenna",
+      "text": "Sóng vô tuyến truyền với tốc độ ánh sáng trong chân không, nhưng vẫn cần khoảng một ngày để tới con tàu.",
+      "alternatives": [
+        "NASA Deep Space Network",
+        "radio telescope timelapse"
+      ]
+    },
+    {
+      "query": "Voyager antenna animation",
+      "text": "Nếu tàu phản hồi ngay, tín hiệu trở về cũng cần khoảng một ngày nữa.",
+      "alternatives": [
+        "Voyager spacecraft animation",
+        "Voyager dish antenna"
+      ]
+    },
+    {
+      "query": "NASA radio telescope tracking",
+      "text": "Đó là khoảng cách khổng lồ mà những kỹ sư điều khiển tàu phải tính đến.",
+      "alternatives": [
+        "Deep Space Network dish",
+        "Goldstone antenna"
+      ]
+    },
+    {
+      "query": "Milky Way star field timelapse",
+      "text": "Ngay cả công nghệ nhanh nhất cũng không thể xóa bỏ giới hạn tốc độ ánh sáng. Cùng DANHVERSE khám phá thêm.",
+      "alternatives": [
+        "star timelapse",
+        "Milky Way"
+      ]
+    }
+  ]
+}
