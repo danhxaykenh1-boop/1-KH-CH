@@ -1,0 +1,75 @@
+{
+  "title": "Phi hành gia đang rơi liên tục — vì sao không chạm đất?",
+  "target_time": "2026-12-07T20:00:00+07:00",
+  "voice": "Minh Đức",
+  "research": [
+    "https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/",
+    "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/"
+  ],
+  "scenes": [
+    {
+      "query": "ISS microgravity water experiment",
+      "text": "Phi hành gia lơ lửng trong trạm vũ trụ không phải vì lực hấp dẫn biến mất.",
+      "alternatives": [
+        "ISS floating astronaut",
+        "microgravity water"
+      ]
+    },
+    {
+      "query": "International Space Station orbit",
+      "text": "Ở độ cao của trạm vũ trụ quốc tế, lực hấp dẫn Trái Đất vẫn rất mạnh.",
+      "alternatives": [
+        "ISS Earth orbit",
+        "ISS flyover"
+      ]
+    },
+    {
+      "query": "Earth orbit animation",
+      "text": "Trạm đang rơi về phía Trái Đất, nhưng đồng thời chuyển động ngang cực nhanh.",
+      "alternatives": [
+        "orbital mechanics animation",
+        "satellite orbit animation"
+      ]
+    },
+    {
+      "query": "Satellite orbit Earth visualization",
+      "text": "Vì bề mặt Trái Đất cong, trạm liên tục rơi quanh hành tinh thay vì chạm xuống đất.",
+      "alternatives": [
+        "Earth satellite orbit",
+        "orbit animation"
+      ]
+    },
+    {
+      "query": "Astronaut floating ISS interior",
+      "text": "Phi hành gia và mọi vật bên trong cũng rơi cùng trạm, nên họ cảm thấy gần như không có trọng lượng.",
+      "alternatives": [
+        "astronaut microgravity",
+        "ISS crew floating"
+      ]
+    },
+    {
+      "query": "Water sphere ISS experiment",
+      "text": "Một giọt nước có thể lơ lửng, tạo thành hình cầu nhờ sức căng bề mặt.",
+      "alternatives": [
+        "ISS water droplet",
+        "microgravity fluid experiment"
+      ]
+    },
+    {
+      "query": "ISS science experiment",
+      "text": "Môi trường vi trọng lực giúp các nhà khoa học nghiên cứu chất lỏng, vật liệu và cơ thể con người.",
+      "alternatives": [
+        "ISS research experiment",
+        "microgravity science"
+      ]
+    },
+    {
+      "query": "Earth from ISS timelapse",
+      "text": "Điều kỳ lạ là để không chạm đất, trạm vũ trụ phải liên tục rơi. Cùng DANHVERSE khám phá thêm.",
+      "alternatives": [
+        "ISS Earth timelapse",
+        "Earth from orbit"
+      ]
+    }
+  ]
+}
